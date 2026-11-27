@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plan de Trabajo - Voluntariado Universitario | CCL - CCMA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --gold: #b8860b;
+      --gold-light: #fef9ee;
+      --gold-border: #f1dfa8;
+      --navy: #1e293b;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --green: #16a34a;
+      --green-soft: #f0fdf4;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    /* Header Institucional */
+    .header {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--gold);
+      border-radius: 8px;
+      padding: 32px;
+      margin-bottom: 24px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+
+    .header-eyebrow {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .header h1 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+
+    .header p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    /* Pilares Estratégicos */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .pillar-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+    }
+
+    .pillar-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--navy);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pillar-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Asignación de Roles */
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 32px 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .volunteers-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .volunteer-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+      position: relative;
+      transition: border-color 0.2s ease;
+    }
+
+    .volunteer-card:hover {
+      border-color: #cbd5e1;
+    }
+
+    .volunteer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .volunteer-name {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 4px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #bfdbfe;
+    }
+
+    .badge-gold {
+      background: var(--gold-light);
+      color: var(--gold);
+      border-color: var(--gold-border);
+    }
+
+    .task-list {
+      list-style: none;
+    }
+
+    .task-item {
+      position: relative;
+      padding-left: 28px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    .task-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .task-number {
+      position: absolute;
+      left: 0;
+      top: 2px;
+      width: 18px;
+      height: 18px;
+      background: var(--navy);
+      color: #fff;
+      border-radius: 50%;
+      font-size: 0.68rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+
+    .task-item strong {
+      color: var(--navy);
+    }
+
+    .task-note {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    /* Rutas de Pago - Gabriel Box */
+    .routes-box {
+      margin-top: 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px;
+      font-size: 0.83rem;
+    }
+
+    .route-line {
+      margin-bottom: 6px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .route-line:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    /* Entregables Inmediatos (Timeline) */
+    .kickoff-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+      margin-top: 24px;
+    }
+
+    .kickoff-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .kickoff-item {
+      background: var(--bg);
+      border-left: 3px solid var(--gold);
+      padding: 12px 16px;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .kickoff-item h4 {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .kickoff-item p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Reglas y Semáforo */
+    .rules-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .rules-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+    }
+
+    .rules-card h4 {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .rules-list {
+      list-style: none;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .rules-list li {
+      margin-bottom: 8px;
+      padding-left: 18px;
+      position: relative;
+    }
+
+    .rules-list li::before {
+      content: "•";
+      color: var(--gold);
+      font-weight: bold;
+      position: absolute;
+      left: 0;
+    }
+
+    .semaphore-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-size: 0.84rem;
+    }
+
+    .semaphore-pill {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .pill-green { background: var(--green); }
+    .pill-amber { background: var(--amber); }
+    .pill-red { background: var(--red); }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 640px) {
+      body { padding: 20px 12px; }
+      .header { padding: 20px; }
+      .volunteer-card { padding: 18px; }
+      .rules-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Header Institucional -->
+    <header class="header">
+      <div class="header-eyebrow">Cámara de Comercio de Lechería & CCMA</div>
+      <h1>Macrorrueda Binacional de Negocios</h1>
+      <p>Manual Operativo de Arranque e Indicaciones Técnicas para el Equipo de Voluntariado Universitario</p>
+    </header>
+
+    <!-- Pilares de Trabajo -->
+    <div class="pillars-grid">
+      <div class="pillar-card">
+        <div class="pillar-title">Regla del 80 / 20</div>
+        <p>El 80% de una macrorrueda se resuelve en la pre-producción. El día del evento solo se ejecutan agendas previamente cruzadas y validadas.</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-title">Complementariedad Asimétrica</div>
+        <p>No buscamos pares idénticos. Anzoátegui aporta materia prima, activo primario y demanda; Antioquia aporta tecnología, canal comercial y capital.</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-title">Cero Citas a Ciegas</div>
+        <p>Toda reunión responde a un encaje de oferta y demanda verificable. Empresa sin ficha completa y validada no tiene credencial de ronda.</p>
+      </div>
+    </div>
+
+    <!-- Asignaciones Individuales -->
+    <h2 class="section-title">Asignación de Roles y Células</h2>
+
+    <div class="volunteers-grid">
+
+      <!-- LUNA CASTILLO -->
+      <div class="volunteer-card">
+        <div class="volunteer-header">
+          <div>
+            <div class="volunteer-name">Luna Castillo</div>
+            <span class="task-note">Estudiante de Comercio Exterior</span>
+          </div>
+          <span class="badge badge-gold">Célula 1 · Inteligencia Comercial y Datos</span>
+        </div>
+        <ul class="task-list">
+          <li class="task-item">
+            <span class="task-number">1</span>
+            <strong>Mapeo Arancelario Priorizado:</strong> Verificar y validar las subpartidas (HS-6 / NANDINA) de la canasta exportable oriental: maní (1202.42), nueces de merey (0801.32), tableros MDF (4411.14), anticongelantes (3820.00), leche/nata (0401.50), café, miel y caliza/cemento.
+          </li>
+          <li class="task-item">
+            <span class="task-number">2</span>
+            <strong>Protocolo de Datos Bilaterales (DIAN / DANE):</strong> Levantar importaciones colombianas de los últimos 12 meses (volumen y valor en USD) y países de origen actuales para identificar a quién desplazará la oferta anzoatiguense.
+          </li>
+          <li class="task-item">
+            <span class="task-number">3</span>
+            <strong>Barreras y Vistos Buenos:</strong> Consultar en VUCE Colombia o Legiscomex aranceles y requerimientos no arancelarios (sanitarios ICA/INVIMA y normas técnicas) por producto.
+          </li>
+          <li class="task-item">
+            <span class="task-number">4</span>
+            <strong>Brochure Comercial:</strong> Redactar las fichas técnicas ancladas en las cifras oficiales de AVEX (Q1 2026: US$650,3 millones en exportaciones no petroleras/no auríferas).
+          </li>
+        </ul>
+      </div>
+
+      <!-- HADI EL CHOUMARI -->
+      <div class="volunteer-card">
+        <div class="volunteer-header">
+          <div>
+            <div class="volunteer-name">Hadi El Choumari</div>
+            <span class="task-note">Estudiante de Comercio Exterior</span>
+          </div>
+          <span class="badge">Célula 2 · Captación y Pre-Matching</span>
+        </div>
+        <ul class="task-list">
+          <li class="task-item">
+            <span class="task-number">1</span>
+            <strong>Digitalización de Ficha Técnica:</strong> Montar en Google Forms las Secciones A a H de la ficha oficial, configurando como obligatorios los campos de RIF, contacto WhatsApp, subpartida (para bienes), capacidad mensual, certificaciones y ruta de pago estimada.
+          </li>
+          <li class="task-item">
+            <span class="task-number">2</span>
+            <strong>Auditoría Estricta (Regla de las 48 Horas):</strong> Toda ficha incompleta se devuelve por escrito. La empresa tiene 48 horas continuas para subsanar; de lo contrario, pasa a semáforo Rojo y queda excluida de rondas.
+          </li>
+          <li class="task-item">
+            <span class="task-number">3</span>
+            <strong>Matriz Maestra de Empresas:</strong> Centralizar los registros en la hoja de cálculo institucional filtrable por Clúster CCMA (Agroalimentos, Energía, Hábitat, Turismo, Negocios Digitales) y Vector de Negocio (Desviación, Complementariedad, Nicho).
+          </li>
+          <li class="task-item">
+            <span class="task-number">4</span>
+            <strong>Pre-Asignación de Citas:</strong> Estructurar la propuesta de cruce garantizando entre 2 y 3 reuniones por postulante admitido, sin cruces improvisados.
+          </li>
+        </ul>
+      </div>
+
+      <!-- GABRIEL FIGUEROA -->
+      <div class="volunteer-card">
+        <div class="volunteer-header">
+          <div>
+            <div class="volunteer-name">Gabriel Figueroa</div>
+            <span class="task-note">Estudiante de Comercio Exterior</span>
+          </div>
+          <span class="badge badge-gold">Célula 3 y 4 · Operaciones y Rutas de Pago</span>
+        </div>
+        <ul class="task-list">
+          <li class="task-item">
+            <span class="task-number">1</span>
+            <strong>Rutas de Pago y Cobertura Cambiaria:</strong> Dominar y asesorar sobre los tres mecanismos financieros confirmados para mitigar la incertidumbre del empresario colombiano:
+            <div class="routes-box">
+              <div class="route-line"><strong>Ruta A (Bienes formalizados):</strong> Cuenta de Compensación (Banco de la República) + Carta de Crédito / FNG (Bancolombia, BBVA).</div>
+              <div class="route-line"><strong>Ruta B (Servicios y ágiles):</strong> Fintechs autorizadas del corredor (Qash, Pago ASAP) + liquidación en pesos vía Wompi.</div>
+              <div class="route-line"><strong>Ruta C (Montos altos / primera vez):</strong> Escrow (cuenta en custodia) en jurisdicción neutra liberada contra embarque.</div>
+            </div>
+          </li>
+          <li class="task-item">
+            <span class="task-number">2</span>
+            <strong>Sistema de Credenciales QR con Bloqueo:</strong> Configurar el control de acreditación para que no emita credencial de mesa si el campo "citas asignadas" está vacío.
+          </li>
+          <li class="task-item">
+            <span class="task-number">3</span>
+            <strong>Formulario de Evaluación de Citas (Semáforo):</strong> Implementar la encuesta móvil de salida de mesa para alimentar la pantalla de métricas en vivo (20:50 hrs).
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Hitos de Arranque Inmediato -->
+    <div class="kickoff-box">
+      <h3 style="font-size: 1rem; font-weight: 700; color: var(--navy);">Entregables de Arranque (Primeros 4 Días)</h3>
+      <div class="kickoff-grid">
+        <div class="kickoff-item">
+          <h4>Luna Castillo</h4>
+          <p>Tabla con las 5 partidas prioritarias verificadas y enlaces directos a las consultas estadísticas DIAN/DANE.</p>
+        </div>
+        <div class="kickoff-item">
+          <h4>Hadi El Choumari</h4>
+          <p>Enlace de prueba del formulario digitalizado con validación obligatoria de campos y matriz vacía en Drive.</p>
+        </div>
+        <div class="kickoff-item">
+          <h4>Gabriel Figueroa</h4>
+          <p>Ficha ejecutiva de una página con las 3 Rutas de Pago y prototipo móvil del formulario de semáforo rápido.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reglas Operativas y Semáforo -->
+    <div class="rules-grid">
+      <div class="rules-card">
+        <h4>Reglas de Control Operativo</h4>
+        <ul class="rules-list">
+          <li><strong>Trazabilidad Única:</strong> Todo dato se vuelca en la carpeta institucional de Drive. Prohibido coordinar fichas por WhatsApp sin respaldo.</li>
+          <li><strong>Cero Improvisación:</strong> Ningún voluntario promete citas o cupos sin previa auditoría técnica del Comité de Curaduría.</li>
+          <li><strong>Prohibición de Papel:</strong> No se permiten folletos físicos en mesas de ronda; toda la data comercial se consulta vía código QR.</li>
+        </ul>
+      </div>
+
+      <div class="rules-card">
+        <h4>Semáforo de Cierre de Cita</h4>
+        <div class="semaphore-item">
+          <span class="semaphore-pill pill-green"></span>
+          <span><strong>Verde (Alto interés):</strong> Viabilidad clara; compromiso de propuesta formal en un plazo máximo de 72 horas.</span>
+        </div>
+        <div class="semaphore-item">
+          <span class="semaphore-pill pill-amber"></span>
+          <span><strong>Amarillo (Medio):</strong> Se requiere ajustar escala o enviar muestras; canal bilateral abierto.</span>
+        </div>
+        <div class="semaphore-item">
+          <span class="semaphore-pill pill-red"></span>
+          <span><strong>Rojo (Sin interés):</strong> Sin coincidencia comercial; se registra para depurar y no insistir en seguimiento.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      Cámara de Comercio de Lechería · Comité Promotor Binacional · Anzoátegui, Venezuela
+    </footer>
+
+  </div>
+
+</body>
+</html>
